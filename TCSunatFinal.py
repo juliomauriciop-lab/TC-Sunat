@@ -45,7 +45,7 @@ if compra and venta:
     venta_valor = venta.group(1)
     fecha = datetime.now().strftime("%Y-%m-%d")
 
-    archivo_csv = fr'C:\Users\jmper\OneDrive\TCDiario\Tipo_cambio_SUNAT.csv'
+    archivo_csv = fr'C:\TCDiario\Tipo_cambio_SUNAT.csv' #Cambiar la ruta
     es_nuevo = not os.path.exists(archivo_csv) or os.path.getsize(archivo_csv) == 0
 
     # Guardar en CSV en modo append
@@ -57,4 +57,5 @@ if compra and venta:
 
     print(f"✅ Fila agregada: {fecha} | Compra: {compra_valor} | Venta: {venta_valor}")
 else:
+
     print("❌ No se encontraron los valores de compra/venta.")
